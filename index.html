@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSST106 Laboratory Answers</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>">
+<style>
+:root{--bg:#f7f7f4;--sf:#fff;--tx:#1d2330;--mt:#5d6677;--ac:#1f5fd6;--bd:#e2e2dc;--cd:#10151f;--cf:#e7ecf5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e121a;--sf:#161c27;--tx:#e6e9f0;--mt:#9aa4b6;--ac:#6ea0ff;--bd:#263042;--cd:#0a0d13;--cf:#d6deec}}
+:root[data-theme=dark]{--bg:#0e121a;--sf:#161c27;--tx:#e6e9f0;--mt:#9aa4b6;--ac:#6ea0ff;--bd:#263042;--cd:#0a0d13;--cf:#d6deec}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.app{display:grid;grid-template-columns:290px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow:auto;padding:24px 18px;background:var(--sf);border-right:1px solid var(--bd)}
+aside .brand{display:block;color:var(--tx);text-decoration:none;font-weight:700;font-size:18px;line-height:1.3;margin-bottom:4px}
+aside .sub{color:var(--mt);font-size:13px;margin:0 0 20px}
+aside nav a{display:flex;gap:10px;padding:9px 10px;border-radius:8px;color:var(--mt);text-decoration:none;font-size:14px;line-height:1.35}
+aside nav a b{color:var(--ac);min-width:22px}
+aside nav a:hover{background:var(--bg);color:var(--tx)}
+aside nav a.on{background:var(--bg);color:var(--tx);font-weight:600}
+.theme{margin-top:18px;width:100%;padding:8px;border:1px solid var(--bd);border-radius:8px;background:none;color:var(--mt);cursor:pointer;font:inherit;font-size:13px}
+main{padding:44px clamp(18px,5vw,64px) 80px;max-width:920px;width:100%}
+.eyebrow{color:var(--ac);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.2;margin:6px 0 20px}
+h2{font-size:21px;margin:36px 0 8px;padding-top:14px;border-top:1px solid var(--bd)}
+p{margin:0 0 14px}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--bd);background:#fff;display:block;margin:0 auto 6px}
+em{color:var(--mt);font-size:14px}
+.tw{overflow-x:auto;margin:10px 0 18px}table{border-collapse:collapse;width:100%}
+th,td{padding:8px;vertical-align:top;text-align:center;font-weight:400}
+pre.code{background:var(--cd);color:var(--cf);padding:16px 18px;border-radius:10px;overflow-x:auto;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:10px 0 18px}
+.hero p{color:var(--mt);max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:26px}
+.card{display:flex;flex-direction:column;gap:6px;padding:18px;background:var(--sf);border:1px solid var(--bd);border-radius:12px;text-decoration:none;color:var(--tx);transition:.15s}
+.card:hover{border-color:var(--ac);transform:translateY(-2px)}
+.card span{color:var(--ac);font-size:13px;font-weight:600}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:20px;border-top:1px solid var(--bd)}
+.pager a{color:var(--ac);text-decoration:none;font-weight:600}
+.menu{display:none}
+@media(max-width:820px){.app{grid-template-columns:1fr}
+aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--bd)}
+aside nav{display:none}aside.open nav{display:block}
+.menu{display:block;margin-top:10px;width:100%;padding:8px;border:1px solid var(--bd);border-radius:8px;background:none;color:var(--tx);font:inherit;cursor:pointer}
+main{padding-top:28px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside id="side">
+<a class="brand" href="#">CSST106<br>Laboratory Answers</a>
+<p class="sub">Perception and Computer Vision</p>
+<button class="menu" id="menu">☰ Browse labs</button>
+<nav>
+<a href="#lab-1" data-r="lab-1"><b>01</b> Introduction to Computer Vision (Image Manipulation)</a>
+<a href="#lab-2" data-r="lab-2"><b>02</b> Sobel and Canny Edge Detection</a>
+<a href="#lab-3" data-r="lab-3"><b>03</b> Histogram Equalization and Contrast Adjustment</a>
+<a href="#lab-4" data-r="lab-4"><b>04</b> SURF Feature Detection and Matching</a>
+<a href="#lab-5" data-r="lab-5"><b>05</b> Principal Component Analysis (Eigenfaces)</a>
+<a href="#lab-6" data-r="lab-6"><b>06</b> YOLOv11 Object Detection</a>
+<a href="#lab-7" data-r="lab-7"><b>07</b> Image Segmentation Techniques</a>
+</nav>
+<button class="theme" id="theme">Toggle light / dark</button>
+</aside>
+<main>
+<section id="home" class="hero">
+<p class="eyebrow">Laguna State Polytechnic University</p>
+<h1>CSST106 Laboratory Answers</h1>
+<p>College of Computer Studies · Perception and Computer Vision. Pick a laboratory activity to read the procedure, code, results and answers.</p>
+<div class="grid">
+<a class="card" href="#lab-1"><span>Lab 01</span><strong>Introduction to Computer Vision (Image Manipulation)</strong></a>
+<a class="card" href="#lab-2"><span>Lab 02</span><strong>Sobel and Canny Edge Detection</strong></a>
+<a class="card" href="#lab-3"><span>Lab 03</span><strong>Histogram Equalization and Contrast Adjustment</strong></a>
+<a class="card" href="#lab-4"><span>Lab 04</span><strong>SURF Feature Detection and Matching</strong></a>
+<a class="card" href="#lab-5"><span>Lab 05</span><strong>Principal Component Analysis (Eigenfaces)</strong></a>
+<a class="card" href="#lab-6"><span>Lab 06</span><strong>YOLOv11 Object Detection</strong></a>
+<a class="card" href="#lab-7"><span>Lab 07</span><strong>Image Segmentation Techniques</strong></a>
+</div>
+</section>
+<section id="lab-1" class="lab" hidden><p class="eyebrow">Laboratory 01</p><h1>Introduction to Computer Vision (Image Manipulation)</h1><p><strong>Objective</strong></p>
+<p>To learn how a digital image is stored and how to make basic changes to it using Python and OpenCV.</p>
+<p><strong>Part 1. Understanding Digital Images</strong></p>
+<p>A digital image is made up of small squares called pixels. Each pixel contains numerical values that a computer can read. A grayscale image stores one brightness value per pixel, while a color image usually has three channels. In OpenCV, these channels are arranged as blue, green, and red (BGR).</p>
+<p>Image resolution is measured by width and height in pixels. For example, an image that is 450 × 300 has 450 pixels across and 300 pixels down. The value of an 8-bit channel usually ranges from 0 to 255.</p>
+<p><strong>1. Loading and converting the image</strong></p>
+<p>I used a sample coffee cup picture for the activity. I loaded it using cv2.imread() and checked its shape. I then converted it to grayscale using cv2.cvtColor().</p>
+<div class="tw"><table>
+<colgroup>
+<col loading="lazy" />
+<col loading="lazy" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p><img src="assets/lab1/image9.png" loading="lazy" /></p>
+<p><em>Figure 1. Original color image</em></p></th>
+<th><p><img src="assets/lab1/image10.png" loading="lazy" /></p>
+<p><em>Figure 2. Grayscale image</em></p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table></div>
+<p>The original picture has a shape of (300, 450, 3). This means it is 300 pixels high, 450 pixels wide, and has three color channels. After converting to grayscale, the shape becomes (300, 450) because there is only one brightness value per pixel.</p>
+<p><strong>2. Checking pixel values</strong></p>
+<p>I checked the pixel at x = 300 and y = 150, which is written as img[150, 300] in Python. The original BGR value was [11, 37, 167]. I replaced it with [0, 255, 0] to make it green. The edited pixel is hard to see in the whole picture, so I zoomed in on that area.</p>
+<div class="tw"><table>
+<colgroup>
+<col loading="lazy" />
+<col loading="lazy" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p><img src="assets/lab1/image11.png" loading="lazy" /></p>
+<p><em>Figure 3. Pixel area before editing</em></p></th>
+<th><p><img src="assets/lab1/image12.png" loading="lazy" /></p>
+<p><em>Figure 4. Pixel area after editing</em></p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table></div>
+<p><strong>Part 2. Basic Image Operations</strong></p>
+<p>For the next activity, I cropped, resized, and rotated the same image. I saved a separate output for each operation to compare the results.</p>
+<p><strong>3. Cropping and resizing</strong></p>
+<p>I cropped a rectangular part of the picture around the cup and saucer with img[10:290, 55:365]. The cropped image is 310 × 280 pixels. I also made a smaller copy (225 × 150 pixels) using cv2.resize().</p>
+<div class="tw"><table>
+<colgroup>
+<col loading="lazy" />
+<col loading="lazy" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p><img src="assets/lab1/image13.png" loading="lazy" /></p>
+<p><em>Figure 5. Cropped image (310 × 280)</em></p></th>
+<th><p><img src="assets/lab1/image14.png" loading="lazy" /></p>
+<p><em>Figure 6. Resized to 225 × 150</em></p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table></div>
+<p><strong>4. Enlarging and rotating</strong></p>
+<p>I resized the original image to 675 × 450 pixels to make a larger copy. Finally, I rotated the image 90 degrees clockwise. The rotated picture is 300 × 450 pixels because its width and height switch places.</p>
+<div class="tw"><table>
+<colgroup>
+<col loading="lazy" />
+<col loading="lazy" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p><img src="assets/lab1/image15.png" loading="lazy" /></p>
+<p><em>Figure 7. Resized to 675 × 450</em></p></th>
+<th><p><img src="assets/lab1/image16.png" loading="lazy" /></p>
+<p><em>Figure 8. Rotated 90° clockwise</em></p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table></div>
+<p><strong>Part 3. Summary Discussion</strong></p>
+<p><strong>How are digital images represented and changed?</strong></p>
+<p>Images are stored as arrays of pixel values. Programs can change these values or rearrange them. For example, cropping takes only a selected area, resizing changes the number of pixels, and rotating changes the picture’s orientation.</p>
+<p><strong>Why are pixel values and color channels important?</strong></p>
+<p>Pixel values control the brightness and color of an image. The three BGR channels are important because they tell OpenCV which color value belongs to each pixel. If the channel order is mixed up, the colors may look wrong.</p>
+<p><strong>Where can image processing be used in real life?</strong></p>
+<p>These basic operations are useful for photo editing, scanning documents, checking medical images, and preparing pictures for face detection or object recognition. From this activity, I learned how OpenCV can read and change the pixels of a digital image.</p>
+<p><strong>Appendix: Python Code Used</strong></p>
+<p>This is the program used with the sample coffee cup image to produce the outputs shown in the report.</p>
+<pre class="code"><p>import cv2</p>
+<p># Read the coffee cup color image using OpenCV</p>
+<p>img = cv2.imread('coffee.png')</p>
+<p>print('Image shape:', img.shape)</p>
+<p>cv2.imshow('Original Color Image', img)</p>
+<p># Convert to grayscale</p>
+<p>gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)</p>
+<p>print('Grayscale shape:', gray.shape)</p>
+<p>cv2.imshow('Grayscale Image', gray)</p>
+<p># Check a pixel and change its color</p>
+<p>x, y = 300, 150</p>
+<p>print('Pixel before:', img[y, x])</p>
+<p>changed = img.copy()</p>
+<p>changed[y, x] = [0, 255, 0] # Green in BGR</p>
+<p>print('Pixel after:', changed[y, x])</p>
+<p># Zoom in to see the changed pixel clearly</p>
+<p>before_zoom = cv2.resize(img[y-10:y+11, x-10:x+11], (252, 252),</p>
+<p>interpolation=cv2.INTER_NEAREST)</p>
+<p>after_zoom = cv2.resize(changed[y-10:y+11, x-10:x+11], (252, 252),</p>
+<p>interpolation=cv2.INTER_NEAREST)</p>
+<p>cv2.imshow('Pixel Before', before_zoom)</p>
+<p>cv2.imshow('Pixel After', after_zoom)</p>
+<p># Crop, resize, and rotate</p>
+<p>crop = img[10:290, 55:365]</p>
+<p>small = cv2.resize(img, (225, 150))</p>
+<p>large = cv2.resize(img, (675, 450))</p>
+<p>rotated = cv2.rotate(img, cv2.ROTATE_90_CLOCKWISE)</p>
+<p>for title, output in [('Cropped', crop), ('Small', small), ('Large', large), ('Rotated', rotated)]:</p>
+<p>cv2.imshow(title, output)</p>
+<p># Save the results</p>
+<p>cv2.imwrite('grayscale.png', gray)</p>
+<p>cv2.imwrite('pixel_changed.png', changed)</p>
+<p>cv2.imwrite('pixel_zoom_before.png', before_zoom)</p>
+<p>cv2.imwrite('pixel_zoom_after.png', after_zoom)</p>
+<p>cv2.imwrite('crop_roi.png', crop)</p>
+<p>cv2.imwrite('resized_small.png', small)</p>
+<p>cv2.imwrite('resized_large.png', large)</p>
+<p>cv2.imwrite('rotated_90_cw.png', rotated)</p>
+<p>cv2.waitKey(0)</p>
+<p>cv2.destroyAllWindows()</p></pre>
+</section>
+<section id="lab-2" class="lab" hidden><p class="eyebrow">Laboratory 02</p><h1>Sobel and Canny Edge Detection</h1><h2 id="objective">Objective</h2>
+<p>To use Python and OpenCV to find the edges in an image using Sobel and Canny, then compare the results.</p>
+<h2 id="procedure-and-python-code">Procedure and Python code</h2>
+<p>I used the standard 512 × 512 cameraman test image (already grayscale) for this activity. The code applies a Gaussian blur, calculates Sobel gradients, then detects Canny edges using thresholds of 100 and 200.</p>
+<pre class="code">blur = cv2.GaussianBlur(img, (3, 3), 0)
+sobel_x = cv2.Sobel(blur, cv2.CV_64F, 1, 0, ksize=3)
+sobel_y = cv2.Sobel(blur, cv2.CV_64F, 0, 1, ksize=3)
+sobel = cv2.magnitude(sobel_x, sobel_y)
+canny = cv2.Canny(blur, 100, 200)</pre>
+<h2 id="output">Output</h2>
+<p><img src="assets/lab2/image2.png" loading="lazy" /></p>
+<p><em>Figure 1. Original cameraman image, Sobel result, and Canny result.</em></p>
+<h2 id="question-and-answer">Question and answer</h2>
+<p><strong>1. Explain the difference between the edge maps produced by Sobel and Canny.</strong></p>
+<p>Sobel measures brightness changes along the x and y directions, producing a grayscale map with some thick edges. Canny uses suppression and two thresholds to keep sharper, thinner outlines. In the cameraman image, Canny drew thin outlines of the figure, the camera and the tripod, while Sobel showed more gradual changes across the coat, the building and the grass.</p>
+<h2 id="observations">Observations</h2>
+<p>The cameraman image was 512 × 512 pixels. With the chosen Canny thresholds (100 and 200), 8,212 pixels (about 3.1%) belonged to the edge map. The fine texture of the grass and the distant buildings caused extra edge responses, especially in Sobel, whereas the smooth sky produced very little noise. Changing the blur size or Canny thresholds would also change the result.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>I learned that Sobel is useful for checking changes in brightness, while Canny is better when I need thin outlines of objects. Preprocessing is also important because surface texture and lighting highlights may create unwanted edges. Both methods are useful in later activities such as segmentation and object detection.</p>
+<p>Colab notebook: CSST106_Lab_02_Colab.ipynb</p>
+</section>
+<section id="lab-3" class="lab" hidden><p class="eyebrow">Laboratory 03</p><h1>Histogram Equalization and Contrast Adjustment</h1><h2 id="objective">Objective</h2>
+<p>To improve the contrast of images using global histogram equalization, CLAHE, and linear contrast adjustment, and to compare their histograms.</p>
+<h2 id="procedure-and-code">Procedure and code</h2>
+<p>I used the sample rocket-launch photograph and reduced its grayscale contrast for testing. After converting to grayscale, I applied equalizeHist(), createCLAHE(), and a linear brightness/contrast adjustment. I also tested color equalization on the luminance channel instead of independently changing the RGB channels.</p>
+<pre class="code">global_eq = cv2.equalizeHist(low_contrast)
+clahe = cv2.createCLAHE(clipLimit=2.0,
+tileGridSize=(8, 8)).apply(low_contrast)
+linear = cv2.convertScaleAbs(low_contrast,
+alpha=1.5, beta=-45)</pre>
+<h2 id="results">Results</h2>
+<p><img src="assets/lab3/image4.png" loading="lazy" /></p>
+<p><em>Figure 1. Input compared with global equalization, CLAHE and linear adjustment.</em></p>
+<p><img src="assets/lab3/image5.png" loading="lazy" /></p>
+<p><em>Figure 2. Pixel-intensity histograms before and after enhancement.</em></p>
+<p><img src="assets/lab3/image6.png" loading="lazy" /></p>
+<p><em>Figure 3. Color image before and after luminance-channel equalization.</em></p>
+<h2 id="observations">Observations</h2>
+<p>The low-contrast rocket test image had an intensity standard deviation of 13.48; after global equalization it increased to 72.83, after CLAHE it was 19.57, and after the linear adjustment it was 20.23. The global method gave much stronger overall contrast but over-brightened the sky behind the rocket, while CLAHE was gentler and kept the details of the launch tower and the rocket body more balanced. Some banding and noise in the sky became more noticeable after global equalization. Standard deviation is only one rough indicator of contrast, not a complete measure of image quality.</p>
+<h2 id="questions-and-answers">Questions and answers</h2>
+<p><strong>1. What is histogram equalization?</strong></p>
+<p>It is an image-processing technique that redistributes pixel intensity values to improve the overall contrast of an image.</p>
+<p><strong>2. Why do we need histogram equalization?</strong></p>
+<p>It helps make details easier to see when an image looks too dark, too bright, or has a narrow range of gray levels.</p>
+<p><strong>3. How does histogram equalization work?</strong></p>
+<p>First, it counts how often each intensity appears in the image. Then it forms a cumulative distribution and uses it to map old intensity values to new ones across the available range.</p>
+<p><strong>4. How does CLAHE work?</strong></p>
+<p>CLAHE divides an image into small tiles, equalizes each tile separately, and limits the height of histogram peaks to reduce excessive amplification. The tiles are then blended smoothly.</p>
+<p><strong>5. Give a real-world application.</strong></p>
+<p>It can improve low-contrast medical images or security-camera footage so important boundaries and small details become easier to examine. The enhanced image still has to be interpreted carefully because enhancement can also change the appearance of noise.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>I learned that contrast enhancement can improve visibility, but there is no single method that works best for every image. Global equalization changes the whole image, while CLAHE is more useful when the lighting varies across different regions.</p>
+<p>Colab notebook: CSST106_Lab_03_Colab.ipynb</p>
+</section>
+<section id="lab-4" class="lab" hidden><p class="eyebrow">Laboratory 04</p><h1>SURF Feature Detection and Matching</h1><h2 id="objective">Objective</h2>
+<p>To detect and compare local image keypoints using SURF, SIFT and ORB, and to understand how descriptors help match features between two images.</p>
+<h2 id="procedure-and-availability-note">Procedure and availability note</h2>
+<p>I used the sample cat photograph (scikit-image’s “chelsea” image, converted to grayscale) and a copy of it rotated by 35 degrees. I tested keypoint detection and descriptor matching using SIFT and ORB. I also included SURF and U-SURF code in the notebook. In this environment, the installed OpenCV build does not provide SURF, so I did not label the SIFT/ORB results as SURF results. The SURF experiment can be completed only in an OpenCV build with the nonfree feature enabled.</p>
+<pre class="code">sift = cv2.SIFT_create(nfeatures=700)
+orb = cv2.ORB_create(nfeatures=700)
+kp1, des1 = sift.detectAndCompute(image1, None)
+kp2, des2 = sift.detectAndCompute(image2, None)
+knn = cv2.BFMatcher(cv2.NORM_L2).knnMatch(des1, des2, k=2)
+good = [m for m, n in knn if m.distance &lt; 0.76 * n.distance]</pre>
+<h2 id="feature-matching-output">Feature matching output</h2>
+<p><img src="assets/lab4/image2.png" loading="lazy" /></p>
+<p><em>Figure 1. Actual SIFT and ORB matches on the rotated sample image (up to 40 lines shown).</em></p>
+<h2 id="results-and-comparison">Results and comparison</h2>
+<p>The sample SIFT test detected 559 and 587 keypoints on the cat image and its rotated copy, with 361 matches passing the ratio test. The ORB test detected 657 and 669 keypoints, with 335 passing matches. Because the rotation was known, I also checked each passing match against it: 358 of the 361 SIFT matches and 326 of the 335 ORB matches landed within 4 pixels of where the 35-degree rotation predicts. These numbers depend on the selected detector limits, rotation, image, and ratio thresholds, and do not by themselves prove which method is more accurate.</p>
+<p>SURF uses floating-point descriptors and a Hessian-based keypoint detector. U-SURF skips orientation estimation, so it can be faster when an image is not expected to rotate; however, the upright form is less robust to rotation.</p>
+<h2 id="questions-and-answers-for-the-a4-handwritten-section">Questions and answers (for the A4 handwritten section)</h2>
+<p><strong>1. What effect does changing the Hessian threshold have on the number of keypoints?</strong></p>
+<p>A higher Hessian threshold usually results in fewer detected keypoints because it keeps only stronger responses. A lower threshold normally detects more points, including weaker or less reliable ones.</p>
+<p><strong>2. What are SURF descriptors used for, and why are they important?</strong></p>
+<p>Descriptors are numerical descriptions of the image area around each keypoint. They allow the computer to compare the same object or scene across two images even when the viewpoint or size changes.</p>
+<p><strong>3. How does SURF compare with SIFT and ORB in feature detection and speed?</strong></p>
+<p>SURF and SIFT use detailed floating-point descriptors and are designed for robust matching. ORB uses compact binary descriptors and is generally lighter and faster. SURF was designed for efficient robust detection, but actual speed and match quality depend on the scene, settings and implementation, so I would compare them using measured runtime and matching accuracy.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>I learned that keypoints locate distinctive parts of an image, while descriptors make it possible to match those parts to another image. SIFT and ORB were both able to find matching details in the rotated sample. SURF and U-SURF require a compatible OpenCV build before I can compare them experimentally.</p>
+<p>Colab notebook: CSST106_Lab_04_Colab.ipynb</p>
+</section>
+<section id="lab-5" class="lab" hidden><p class="eyebrow">Laboratory 05</p><h1>Principal Component Analysis (Eigenfaces)</h1><h2 id="objective">Objective</h2>
+<p>To reduce the number of image features using PCA, display eigenfaces, measure cumulative explained variance, and recognize faces using an SVM trained on the reduced features.</p>
+<h2 id="tasks-14-method-and-python">Tasks 1–4: Method and Python</h2>
+<p>The actual worksheet uses Labeled Faces in the Wild (LFW), keeping people with at least 70 images each. The notebook downloads LFW, splits it into 80% training and 20% testing, fits 150 PCA components with whitening, plots eigenfaces, and trains a balanced RBF SVM. Below is the main PCA and classifier code.</p>
+<pre class="code">pca = PCA(n_components=150, svd_solver='randomized',
+whiten=True, random_state=42)
+X_train_pca = pca.fit_transform(X_train)
+X_test_pca = pca.transform(X_test)
+eigenfaces = pca.components_.reshape((150, h, w))
+clf = SVC(kernel='rbf', class_weight='balanced')
+clf.fit(X_train_pca, y_train)
+y_pred = clf.predict(X_test_pca)</pre>
+<p>Important: the full LFW dataset could not be downloaded in this environment, so the figures below use the small LFW subset that comes with scikit-image (200 images of 25 × 25 pixels: 100 faces and 100 non-face patches). The PCA, eigenfaces and SVM results were calculated with real code on that subset, but they are not the full multi-person LFW assignment results.</p>
+<p><img src="assets/lab5/image3.png" loading="lazy" /></p>
+<p><em>Figure 1. First 12 PCA eigenfaces from the 100 face images of the LFW subset.</em></p>
+<p><img src="assets/lab5/image4.png" loading="lazy" /></p>
+<p><em>Figure 2. Cumulative explained-variance curve for the 100 face images (60 components).</em></p>
+<p><img src="assets/lab5/image5.png" loading="lazy" /></p>
+<p><em>Figure 3. Last three eigenfaces (58 to 60 of 60) from the same face-only PCA.</em></p>
+<h2 id="post-lab-analysis">Post-lab analysis</h2>
+<p><strong>1. Dimensionality versus variance: How many components retain 90%?</strong></p>
+<p>The number is the first point on the cumulative explained-variance plot that reaches 90%. In this LFW-subset demonstration, 40 components reach the 90% threshold and 58 components reach 95%. The first 10 components explain about 67.6% of the variance, the first 30 about 85.9%, and all 60 about 95.6%. This is not the full LFW result (150 components); the Colab notebook prints that number when it runs on the downloaded dataset.</p>
+<p><strong>2. Visual interpretation: First three versus last three eigenfaces.</strong></p>
+<p>The first principal components often capture broad variation that affects many pixels, such as overall lighting, face position, head shape or shadow patterns. Later components tend to show finer local contrasts and less dominant variation. In Figure 3, the last three eigenfaces (58 to 60 of 60) look like random grainy noise with no clear face parts, while Eigenface 1 mostly shows overall dark or bright lighting and head outline, and Eigenface 8 starts to show the eyes and nose. This means the later components mostly hold pixel-level noise, which is why dropping them loses little.</p>
+<p><strong>3. What is whitening and why is it useful before SVM?</strong></p>
+<p>PCA whitening scales each projected principal component by the inverse of its standard deviation, so the transformed dimensions have approximately unit variance. This prevents the largest-variance PCA directions from automatically dominating distance calculations in an RBF SVM. It can help the classifier use lower-variance but still useful features, although it can also amplify noise in small-variance directions.</p>
+<p><strong>4. Why might an eigenface recognition model make mistakes?</strong></p>
+<p>Eigenfaces summarize patterns of pixel brightness, so changes in illumination, head angle, facial expression, glasses and partial occlusion can move images away from the expected PCA representation. In my face versus non-face test on the subset (160 training and 40 test images, 40 components), the SVM got 39 of 40 correct (97.5%). The one mistake was a non-face patch predicted as a face. With such small 25 × 25 images I can only say that this patch probably had a brightness pattern close to a face; a proper error analysis needs the full LFW run.</p>
+<h2 id="follow-up-questions">Follow-up questions</h2>
+<p><strong>1. Why is dimensionality reduction important?</strong></p>
+<p>It makes high-dimensional image data easier and faster to process, can reduce noise, and may help avoid overfitting when there are fewer samples than features.</p>
+<p><strong>2. Difference between the first and second principal component?</strong></p>
+<p>The first principal component captures the greatest variance in the centered data. The second captures the greatest remaining variance while being perpendicular to the first.</p>
+<p><strong>3. What may be lost by reducing 1,000 features to 100?</strong></p>
+<p>Small variations and fine image details represented by discarded components can be lost, including possibly useful information.</p>
+<p><strong>4. How can PCA be used for face recognition?</strong></p>
+<p>Convert faces to vectors, find eigenfaces from training data, project new faces into that lower-dimensional space, then classify the projected vectors using a method such as SVM.</p>
+<p><strong>5. Why center image features first?</strong></p>
+<p>Subtracting the mean ensures PCA measures variation around the average face rather than treating overall average pixel brightness as a direction of variation.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>I learned how PCA can summarize a high-dimensional image using fewer features. PCA projections can then be given to a classifier instead of raw pixels. On the small subset, PCA with 40 components kept 96.1% of the variance and the SVM classified 39 of 40 test images correctly. The recognition score for the full multi-person LFW dataset still has to be taken from the notebook run.</p>
+<p>Colab notebook: CSST106_Lab_05_Colab.ipynb (includes 90% threshold, first/last eigenfaces, classification report and incorrect faces).</p>
+</section>
+<section id="lab-6" class="lab" hidden><p class="eyebrow">Laboratory 06</p><h1>YOLOv11 Object Detection</h1><h2 id="objective">Objective</h2>
+<p>To understand how a pretrained YOLO model detects objects, prepare an annotated dataset, and learn how to train and evaluate a custom detection model.</p>
+<h2 id="part-1-pretrained-object-detection">Part 1: Pretrained object detection</h2>
+<p>A pretrained YOLO11 nano model can detect objects in an image and return class names, confidence values and bounding boxes. The checkpoint used with current Ultralytics packages is yolo11n.pt. In Colab, the notebook installs Ultralytics, downloads the checkpoint and runs it on a sample motorcycle photograph (scikit-image’s motorcycle_left.png). No pretrained YOLO model inference was run for the figure below.</p>
+<pre class="code">from ultralytics import YOLO
+model = YOLO('yolo11n.pt')
+results = model.predict('sample_motorcycle.jpg', conf=0.25,
+save=True)
+annotated = results[0].plot()</pre>
+<p><img src="assets/lab6/image2.png" loading="lazy" /></p>
+<p><em>Figure 1. Example manual bounding-box annotation on the sample motorcycle image (not a YOLO model prediction).</em></p>
+<h2 id="part-2-custom-dataset-preparation">Part 2: Custom dataset preparation</h2>
+<p>For training, I would collect multiple labeled images of the chosen objects, draw bounding boxes using a tool such as LabelImg or Roboflow, and save one text file for each image. A YOLO annotation is written as class_id x_center y_center width height, with coordinates scaled from 0 to 1. For Figure 1, my two labels in this format are “0 0.5364 0.5200 0.7895 0.7680” for the motorcycle and “1 0.2193 0.4100 0.3306 0.4000” for the bench. Image and label files should have matching names in the train and val folders.</p>
+<pre class="code">dataset/
+images/train/ images/val/
+labels/train/ labels/val/
+data.yaml example:
+path: ./dataset
+train: images/train
+val: images/val
+names: {0: motorcycle, 1: bench}</pre>
+<h2 id="part-3-train-and-part-4-evaluate">Part 3: Train and Part 4: Evaluate</h2>
+<p>When a properly annotated dataset is ready, the training step runs for up to 100 epochs at an image size of 640. The saved best.pt model is then validated and tested on images it did not learn from. Precision means how many predicted boxes were correct, recall means how many real objects were detected, and mAP summarizes accuracy across confidence and overlap thresholds.</p>
+<pre class="code">trained = YOLO('yolo11n.pt')
+trained.train(data='data.yaml', epochs=100, imgsz=640)
+metrics = trained.val(data='data.yaml')
+print('mAP50:', metrics.box.map50)
+print('mAP50-95:', metrics.box.map)</pre>
+<p>Actual custom-training precision, recall and mAP are not reported here because the uploaded worksheet did not include an annotated dataset and training has not been run. Record the values displayed by the notebook after you supply your dataset.</p>
+<h2 id="question-and-answer">Question and answer</h2>
+<p><strong>What is object detection, and how is it different from image classification? Give an example.</strong></p>
+<p>Image classification predicts a label for an entire picture, such as “this is an image of a road.” Object detection goes further by locating separate objects and drawing boxes around them. For example, on a road photo, a classifier might say “traffic scene,” while a detector could mark two cars, one person, and a traffic light with separate labels and confidence scores.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>I learned that YOLO can identify both the object category and its location. I also learned that preparing labels and dividing images into training and validation sets are important before custom training. A final accuracy claim should come from real validation results, not from a manually drawn example.</p>
+<p>Colab notebook: CSST106_Lab_06_Colab.ipynb</p>
+</section>
+<section id="lab-7" class="lab" hidden><p class="eyebrow">Laboratory 07</p><h1>Image Segmentation Techniques</h1><h2 id="objective">Objective</h2>
+<p>To apply thresholding, region-based, edge-based and semantic segmentation and compare how each method separates objects from the background.</p>
+<h2 id="procedure">Procedure</h2>
+<p>I used the coins sample image from scikit-image (384 × 303, already grayscale) for the classical segmentation experiments. I used Otsu and adaptive thresholding, connected region growing from a chosen seed, watershed segmentation, and Canny contours. The Colab notebook also has a separate pretrained DeepLabV3 example for semantic segmentation.</p>
+<pre class="code">_, otsu = cv2.threshold(img, 0, 255,
+cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+adaptive = cv2.adaptiveThreshold(img, 255,
+cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
+cv2.THRESH_BINARY, 31, -4)
+edges = cv2.Canny(cv2.GaussianBlur(img, (5, 5), 0), 80, 150)
+contours, _ = cv2.findContours(edges,
+cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)</pre>
+<h2 id="results">Results</h2>
+<p><img src="assets/lab7/image3.png" loading="lazy" /></p>
+<p><em>Figure 1. Actual outputs from thresholding, region growing, watershed and edge-based segmentation on the coins image.</em></p>
+<p><img src="assets/lab7/image4.png" loading="lazy" /></p>
+<p><em>Figure 2. Hand-labeled class-mask illustration on the coffee cup image (not a pretrained DeepLabV3 prediction).</em></p>
+<h2 id="analysis">Analysis</h2>
+<p>Otsu produced a threshold of 107. I compared it with the region mask from my watershed result, which I used as a rough reference because I did not have a human-drawn ground truth; the Intersection over Union (IoU) was 0.669 for Otsu and 0.505 for adaptive thresholding. The coins are brighter than the background, so Otsu separated most of them, but the top edge of the photo is also bright and was wrongly included, and some coins have holes where their surface is dark. Adaptive thresholding responded to local brightness differences, so it also marked the coin textures and background noise. Region growing from the seed (45, 52) with a tolerance of 25 filled only that one coin (1,251 pixels), which shows that it depends on the chosen seed and tolerance. Watershed with distance-transform markers produced 24 regions for the 24 coins, but a few coins were split in two, which shows its sensitivity to markers. Canny contours traced 21 large outlines around the coins.</p>
+<p>A pretrained semantic segmentation model such as DeepLabV3 assigns category labels to pixels in a natural image. Its actual output requires running the Colab model-download cell; the hand-labeled example above is used only to explain what a class mask looks like.</p>
+<h2 id="question-difference-advantage-and-limitation-of-each-method">Question: Difference, advantage and limitation of each method</h2>
+<p><strong>1. Thresholding segmentation</strong></p>
+<p>Thresholding separates pixels according to intensity, often into object and background. Advantage: it is simple and quick for high-contrast images. Limitation: shadows or uneven lighting can cause incorrect segmentation.</p>
+<p><strong>2. Region-based segmentation</strong></p>
+<p>Region growing groups neighboring pixels that have similar properties, while watershed uses image topology and markers to separate regions. Advantage: it can produce connected areas instead of isolated pixels. Limitation: results depend on seed or marker selection and may over-segment noisy images.</p>
+<p><strong>3. Edge-based segmentation</strong></p>
+<p>Edge methods find changes in brightness and use boundaries or contours to outline objects. Advantage: they describe object shapes clearly when boundaries are strong. Limitation: weak edges and noise may cause broken or false boundaries.</p>
+<p><strong>4. Semantic segmentation</strong></p>
+<p>A trained model predicts a class for every pixel, such as person, road or background. Advantage: it provides detailed scene understanding rather than just object outlines. Limitation: it needs labeled training data and more computing resources, and can make errors on unfamiliar images.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>I learned that image segmentation can be done using pixel brightness, region similarity, boundary changes or trained class predictions. Simple methods work well for uncomplicated images, but natural scenes often need a more advanced approach. Comparing outputs and IoU is helpful when a reliable ground-truth mask is available.</p>
+<p>Colab notebook: CSST106_Lab_07_Colab.ipynb</p>
+</section>
+<div class="pager" id="pager"></div>
+</main>
+</div>
+<script>
+(function(){
+var secs=[].slice.call(document.querySelectorAll('.lab')),links=[].slice.call(document.querySelectorAll('aside nav a')),
+home=document.getElementById('home'),pager=document.getElementById('pager'),side=document.getElementById('side');
+function show(){
+  var id=(location.hash||'').slice(1),idx=secs.findIndex(function(s){return s.id===id});
+  home.hidden=idx>=0;
+  secs.forEach(function(s,i){s.hidden=i!==idx});
+  links.forEach(function(a){a.classList.toggle('on',a.dataset.r===id)});
+  pager.innerHTML='';
+  if(idx>=0){
+    if(idx>0)pager.innerHTML+='<a href="#'+secs[idx-1].id+'">← Lab '+('0'+idx).slice(-2)+'</a>';else pager.innerHTML+='<span></span>';
+    if(idx<secs.length-1)pager.innerHTML+='<a href="#'+secs[idx+1].id+'">Lab '+('0'+(idx+2)).slice(-2)+' →</a>';
+  }
+  side.classList.remove('open');window.scrollTo(0,0);
+  document.title=idx>=0?'Lab '+('0'+(idx+1)).slice(-2)+' · CSST106 Answers':'CSST106 Laboratory Answers';
+}
+window.addEventListener('hashchange',show);show();
+document.getElementById('menu').onclick=function(){side.classList.toggle('open')};
+document.getElementById('theme').onclick=function(){
+  var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+  r.dataset.theme=dark?'light':'dark';
+};
+})();
+</script>
+</body>
+</html>
